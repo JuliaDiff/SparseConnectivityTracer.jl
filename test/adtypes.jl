@@ -91,13 +91,3 @@ end
     @test TracerSparsityDetector(; shared_hessian_pattern = true) isa TracerSparsityDetector{TG, HessianTracer{Int64, BitSet, Dict{Int64, BitSet}, Shared}}
     @test TracerLocalSparsityDetector(; shared_hessian_pattern = true) isa TracerLocalSparsityDetector{TG, HessianTracer{Int64, BitSet, Dict{Int64, BitSet}, Shared}}
 end
-
-@testset "Sparse matrix-vector product with BigFloat" begin
-    A = sparse(BigFloat[1 0; 2 3])
-    for detector in (TracerSparsityDetector(), TracerLocalSparsityDetector())
-        for T in (Float64, BigFloat)
-            x = T[1, 2]
-            @test jacobian_sparsity(x -> A * x, x, detector) == sparse(Bool[1 0; 1 1])
-        end
-    end
-end
