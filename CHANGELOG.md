@@ -1,5 +1,9 @@
 # SparseConnectivityTracer.jl
 
+## Version `v1.2.6`
+* ![Bugfix][badge-bugfix] Fix method ambiguity when promoting `BigFloat` with tracers and `Dual`s ([#338])
+* ![Maintenance][badge-maintenance] Allow DocStringExtensions.jl 0.10 ([#337])
+
 ## Version `v1.2.5`
 * ![Maintenance][badge-maintenance] Expect sparse `dot(x, A, y)` to work in tests on Julia versions with LinearAlgebra.jl#1842 ([#332])
 * ![Maintenance][badge-maintenance] Allow JET.jl 0.12 and 0.13 to run tests on Julia 1.13 ([#333])
@@ -183,6 +187,8 @@ This release is only breaking for users who touched unexported internals.
 [badge-maintenance]: https://img.shields.io/badge/maintenance-gray.svg
 [badge-docs]: https://img.shields.io/badge/docs-orange.svg
 
+[#338]: https://github.com/JuliaDiff/SparseConnectivityTracer.jl/pull/338
+[#337]: https://github.com/JuliaDiff/SparseConnectivityTracer.jl/pull/337
 [#335]: https://github.com/JuliaDiff/SparseConnectivityTracer.jl/pull/335
 [#333]: https://github.com/JuliaDiff/SparseConnectivityTracer.jl/pull/333
 [#332]: https://github.com/JuliaDiff/SparseConnectivityTracer.jl/pull/332
