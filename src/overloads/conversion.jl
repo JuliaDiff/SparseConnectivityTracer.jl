@@ -4,6 +4,7 @@
 
 Base.promote_rule(::Type{T}, ::Type{N}) where {T <: AbstractTracer, N <: Real} = T
 Base.promote_rule(::Type{N}, ::Type{T}) where {T <: AbstractTracer, N <: Real} = T
+Base.promote_rule(::Type{BigFloat}, ::Type{T}) where {T <: AbstractTracer} = T
 
 Base.convert(::Type{T}, x::Real) where {T <: AbstractTracer} = myempty(T)
 Base.convert(::Type{T}, t::T) where {T <: AbstractTracer} = t
@@ -24,6 +25,10 @@ end
 function Base.promote_rule(::Type{N}, ::Type{Dual{P, T}}) where {P, T, N <: Real}
     PP = Base.promote_type(P, N) # TODO: possible method call error?
     return Dual{PP, T}
+end
+
+function Base.promote_rule(::Type{BigFloat}, ::Type{Dual{P, T}}) where {P, T}
+    return Dual{promote_type(P, BigFloat), T}
 end
 
 Base.convert(::Type{D}, x::Real) where {P, T, D <: Dual{P, T}} = D(convert(P, x), myempty(T))

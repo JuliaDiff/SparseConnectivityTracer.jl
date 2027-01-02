@@ -1,3 +1,4 @@
+using ADTypes: jacobian_sparsity
 import SparseConnectivityTracer as SCT
 using SparseConnectivityTracer
 using SparseConnectivityTracer:
@@ -598,6 +599,16 @@ end
             )
             @test_throws DimensionMismatch A_t * vcat(x_t, x_t)
             @test_throws DimensionMismatch A_t * hcat(x_t[1:1], x_t[1:1])
+        end
+    end
+end
+
+@testset "Sparse matrix-vector product with BigFloat" begin
+    A = sparse(BigFloat[1 0; 2 3])
+    for detector in (TracerSparsityDetector(), TracerLocalSparsityDetector())
+        for T in (Float64, BigFloat)
+            x = T[1, 2]
+            @test jacobian_sparsity(x -> A * x, x, detector) == sparse(Bool[1 0; 1 1])
         end
     end
 end

@@ -229,3 +229,19 @@ end
         end
     end
 end
+
+@testset "BigFloat promotion" begin
+    for T in (DEFAULT_GRADIENT_TRACER, DEFAULT_HESSIAN_TRACER)
+        @test promote_type(BigFloat, T) == T
+        @test promote_type(T, BigFloat) == T
+        for P in (Float64, BigFloat)
+            D = Dual{P, T}
+            @test promote_type(BigFloat, D) == Dual{BigFloat, T}
+            @test promote_type(D, BigFloat) == Dual{BigFloat, T}
+            a, b = promote(BigFloat(3), Dual(P(2), myempty(T)))
+            @test primal(a) == 3
+            @test primal(b) == 2
+            @test isemptytracer(tracer(a)) && isemptytracer(tracer(b))
+        end
+    end
+end
